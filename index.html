@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Gjej libra universitarë të përdorur, me çmime të përballueshme.">
+    <meta name="theme-color" content="#f5f6f1">
+    <title>E-shopping — Librat që të duhen, me çmime që të pëlqejnë</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M5 8.5c4.8-.9 9.1.1 13 3v18c-3.9-2.9-8.2-3.9-13-3V8.5Z" fill="currentColor" opacity=".55"/><path d="M31 8.5c-4.8-.9-9.1.1-13 3v18c3.9-2.9 8.2-3.9 13-3V8.5Z" fill="currentColor"/><path d="M18 11.5v18" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>E-shopping</a>
+      <nav aria-label="Navigimi kryesor"><a class="active" href="#librat">Librat</a><a href="#si-funksionon">Si funksionon</a><a href="#rreth-nesh">Rreth nesh</a></nav>
+      <div class="header-actions">
+        <button class="saved-shortcut" id="favorites-shortcut" type="button" aria-label="Shfaq librat e ruajtur"><span aria-hidden="true">♡</span><span class="saved-label">Të ruajtur</span></button>
+        <button class="bag-button" id="bag-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 12H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg> Shporta <b id="bag-count">0</b></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i> Mëso më shumë, shpenzo më pak</p>
+          <h1>Librat e duhur.<br><em>Çmimi i duhur.</em></h1>
+          <p class="intro">Gjej libra universitarë të përdorur, të dashur nga dikush tjetër dhe gati për kapitullin tënd të radhës.</p>
+          <a class="primary" href="#librat">Zbulo librat <span>→</span></a>
+          <div class="social-proof"><div class="avatars" aria-hidden="true"><i>E</i><i>A</i><i>L</i></div><p><strong>Studentë ndihmojnë studentë.</strong><br>Një libër në një kohë.</p></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Libra universitarë të ilustruar">
+          <span class="sun"></span><div class="hero-cover cover-economics"><small>INTRODUCTION TO</small><strong>ECONOMICS</strong><i></i></div>
+          <div class="hero-cover cover-anatomy"><small>A STUDENT'S GUIDE TO</small><strong>ANATOMY</strong><i></i></div>
+          <span class="float float-top">✦ &nbsp; Gjej librin tënd</span><span class="float float-bottom">↗ &nbsp; Deri në 60% më lirë</span><span class="spark">✳</span>
+        </div>
+      </section>
+      <section class="benefits" id="si-funksionon" aria-label="Përfitimet">
+        <div><i class="benefit-icon">↘</i><p><strong>Çmime të përballueshme</strong><small>Libra të përdorur, më pak shpenzime</small></p></div>
+        <div><i class="benefit-icon warm">⌖</i><p><strong>Afër kampusit</strong><small>Gjej studentë në qytetin tënd</small></p></div>
+        <div><i class="benefit-icon lilac">↻</i><p><strong>Një jetë e re për librat</strong><small>Më pak mbeturina, më shumë dije</small></p></div>
+      </section>
+      <section class="catalog" id="librat">
+        <div class="section-title"><div><p class="eyebrow">Të zgjedhur për ty</p><h2>Libra për semestrin tënd <span>✳</span></h2></div>
+          <label class="sort">Rendit sipas <select id="sort-select" aria-label="Rendit librat"><option value="featured">Të rekomanduar</option><option value="price-low">Çmimi: më i ulëti</option><option value="price-high">Çmimi: më i larti</option><option value="newest">Së fundmi shtuar</option></select></label>
+        </div>
+        <div class="controls">
+          <div class="categories" id="category-list" role="group" aria-label="Filtro sipas kategorisë">
+            <button class="selected" data-category="Të gjithë" type="button">Të gjithë <small id="total-count">14</small></button>
+            <button data-category="Biznes" type="button">Biznes</button><button data-category="Mjekësi" type="button">Mjekësi</button>
+            <button data-category="Inxhinieri" type="button">Inxhinieri</button><button data-category="Shkenca sociale" type="button">Shkenca sociale</button>
+            <button data-category="Inxhinieri software" type="button">Inxhinieri software</button><button data-category="Multimedia" type="button">Multimedia</button>
+            <button data-category="Programim" type="button">Programim</button><button data-category="Databaza" type="button">Databaza</button>
+            <button data-category="Mjete zhvillimi" type="button">Mjete zhvillimi</button>
+          </div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Kërko titull, autor..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        </div>
+        <p class="price-note">Çmimet në euro · 1 € = 89,44 lekë (Banka e Shqipërisë, 14.12.2026). <a href="https://www.bankofalbania.org/Markets/Official_exchange_rate/" target="_blank" rel="noopener noreferrer">Kursi zyrtar ↗</a></p>
+        <div class="results" aria-live="polite"><span id="results-count">08 libra</span><button id="clear-filters" type="button" hidden>Hiq filtrat</button></div>
+        <div class="book-grid" id="book-grid"></div>
+        <div class="empty" id="empty-state" hidden><span>⌕</span><h3>Nuk gjetëm libra me këto kritere</h3><p>Provo një fjalë tjetër ose hiq filtrat.</p><button id="empty-clear" type="button">Shfaq të gjithë librat →</button></div>
+        <div class="catalog-foot"><span>Libra të përdorur. Mundësi të reja.</span><span>01 — 14</span></div>
+      </section>
+      <section class="student-banner" id="rreth-nesh"><div class="stamp"><small>STUDENTË</small><b>↗</b><small>PËR STUDENTË</small></div>
+        <div><p class="eyebrow">Një ide e thjeshtë, një ndryshim i madh</p><h2>Libri yt i radhës<br>mund të ketë një histori.</h2><p class="banner-text">Kur mbaron semestri, kaloja librin dikujt që sapo po fillon. Më lirë për të, më mirë për planetin.</p></div>
+        <a href="#librat">Gjej një libër <span>↗</span></a>
+      </section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M5 8.5c4.8-.9 9.1.1 13 3v18c-3.9-2.9-8.2-3.9-13-3V8.5Z" fill="currentColor" opacity=".55"/><path d="M31 8.5c-4.8-.9-9.1.1-13 3v18c3.9-2.9 8.2-3.9 13-3V8.5Z" fill="currentColor"/><path d="M18 11.5v18" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>E-shopping</a><p>Lexo. Mëso. Kaloje tutje.</p><small>Bërë për studentët, me kujdes <span>♥</span></small></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="backdrop" id="dialog-backdrop" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <button class="close" id="dialog-close" type="button" aria-label="Mbyll shportën">×</button><p class="eyebrow">Lista jote</p><h2 id="dialog-title">Librat e ruajtur në shportë</h2><div id="bag-items"></div><p class="fine-print">Kjo është një demonstrim i ndërfaqes. Blerjet nuk procesohen në këtë faqe.</p>
+    </section></div>
+  </body>
+</html>
